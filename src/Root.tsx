@@ -2,12 +2,54 @@ import "./index.css";
 import { Composition } from "remotion";
 import { HelloWorld, myCompSchema } from "./HelloWorld";
 import { Logo, myCompSchema2 } from "./HelloWorld/Logo";
+import { WindsurfPromo } from "./WindsurfPromo";
+import { SwissPromo } from "./SwissPromo";
+import { GrammarFixComposition } from "./GrammarFix/Composition";
+import { GrammarFixPro } from "./GrammarFixPro";
 
 // Each <Composition> is an entry in the sidebar!
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* Main Windsurf Promo Video - 50 seconds at 1080p */}
+      <Composition
+        id="WindsurfPromo"
+        component={WindsurfPromo}
+        durationInFrames={50 * 30} // 50 seconds at 30fps = 1500 frames
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+
+      <Composition
+        id="SwissPromo"
+        component={SwissPromo}
+        durationInFrames={450} // 15 seconds * 30fps
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+
+      <Composition
+        id="GrammarFix"
+        component={GrammarFixComposition}
+        durationInFrames={900}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+
+      {/* GrammarFix Pro - 60 seconds at 60fps = 3600 frames */}
+      <Composition
+        id="GrammarFixPro"
+        component={GrammarFixPro}
+        durationInFrames={3600}
+        fps={60}
+        width={1920}
+        height={1080}
+      />
+
       <Composition
         // You can take the "id" to render a video:
         // npx remotion render HelloWorld
